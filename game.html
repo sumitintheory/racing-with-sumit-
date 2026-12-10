@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Racing With Sumit</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body {
+    background: #111;
+    color: white;
+    text-align: center;
+    font-family: Arial;
+}
+h1 { color: #00ff99; }
+canvas {
+    background: #444;
+    border: 3px solid white;
+    max-width: 95%;
+}
+button {
+    padding: 12px 25px;
+    margin: 8px;
+    font-size: 18px;
+}
+</style>
+</head>
+<body>
+
+<h1>RACING WITH SUMIT</h1>
+<p>Score: <span id="score">0</span></p>
+
+<canvas id="game" width="350" height="500"></canvas>
+
+<br>
+<button onclick="left()">⬅️ LEFT</button>
+<button onclick="right()">RIGHT ➡️</button>
+<br>
+<button onclick="startGame()">START GAME</button>
+
+<script>
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+
+let carX = 155;
+let enemyY = -100;
+let enemyX = 100;
+let score = 0;
+let running = false;
+
+function drawCar(x, y, color) {
+    ctx.fillStyle = color;
+    ctx.fillRect(x, y, 40, 70);
+    ctx.fillStyle = "white";
+    ctx.fillRect(x + 7, y + 10, 26, 15);
+}
+
+function left() {
+    if (carX > 10) carX -= 25;
+}
+function right() {
+    if (carX < 300) carX += 25;
+}
+
+function startGame() {
+    carX = 155;
+    enemyY = -100;
+    score = 0;
+    running = true;
+    loop();
+}
+
+function loop() {
+    if (!running) return;
+
+    ctx.clearRect(0, 0, 350, 500);
+
+    ctx.fillStyle = "#555";
+    ctx.fillRect(0, 0, 350, 500);
+
+    ctx.fillStyle = "white";
+    for (let y = 0; y < 500; y += 80) {
+        ctx.fillRect(170, y, 8, 40);
+    }
+
+    drawCar(carX, 400, "#00ff99");
+    drawCar(enemyX, enemyY, "red");
+
+    enemyY += 5;
+
+    if (enemyY > 500) {
+        enemyY = -100;
+        enemyX = 10 + Math.random() * 290;
+        score++;
+        document.getElementById("score").textContent = score;
+    }
+
+    if (
+        enemyY + 70 > 400 &&
+        enemyY < 470 &&
+        carX < enemyX + 40 &&
+        carX + 40 > enemyX
+    ) {
+        running = false;
+        alert("GAME OVER! Score: " + score);
+        return;
+    }
+
+    requestAnimationFrame(loop);
+}
+
+document.addEventListener("keydown", function(e) {
+    if (e.key === "ArrowLeft") left();
+    if (e.key === "ArrowRight") right();
+});
+</script>
+
+</body>
+</html>
