@@ -7,5 +7,5 @@ def home():
     with open("game.html", "r", encoding="utf-8") as file:
         return render_template_string(file.read())
 
-if __name_ == "_main__":
+if __name__ == "__main__":
     app.run(debug=True)
